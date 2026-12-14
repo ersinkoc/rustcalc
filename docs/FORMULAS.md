@@ -1,7 +1,7 @@
 # Formulas
 
 The **Formulas** workspace runs reusable calculations: you enter values, results
-update as you type. RustCalc ships 21 templates and lets you create your own.
+update as you type. RustCalc ships 22 templates and lets you create your own.
 
 ## Templates
 
@@ -9,7 +9,7 @@ update as you type. RustCalc ships 21 templates and lets you create your own.
 | --- | --- |
 | Finance | Loan payment, compound interest, savings plan, add/remove VAT, profit margin, hourly to yearly pay |
 | Dates | Days between dates, add or subtract days, workday deadline, add months or years, age |
-| Everyday | Discount, percentage change, percentage of a total, split the bill, trip fuel cost, travel time, unit prices, electricity cost |
+| Everyday | Discount, percentage change, percentage of a total, split the bill, trip fuel cost, travel time, unit prices, electricity cost, ebced value |
 | Health | Body mass index |
 
 Templates are read-only. **Customize a copy** opens the editor with a copy in the
@@ -20,11 +20,17 @@ input's name. Date inputs accept `2026-10-21`, `21.10.2026`, `21/10/2026` or an
 expression such as `today() + 30`; **Today** fills in the current date. Click a
 result to copy it. Money, percent and number results copy as plain numbers.
 
+A **text** input (the editor's third kind) takes free text and its value is the
+text's ebced total, so results can use it like any number; the **Ebced value**
+template also lists each letter's value. Arabic letters use the classical
+table; Latin letters fold to their Ottoman counterparts (ş = 300, ğ = 1000,
+ç = 3, p = 2, j = 7). Letters without a value are skipped.
+
 ## Creating a formula
 
 Select **+ New formula**. A formula has:
 
-- **Inputs**: a variable name, a label, a kind (number or date) and a default.
+- **Inputs**: a variable name, a label, a kind (number, date or text) and a default.
 - **Results**: a variable name, a label, an expression, a display format and an
   optional unit. Each result can use the inputs and the results above it.
 

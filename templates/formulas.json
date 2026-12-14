@@ -952,5 +952,28 @@
         "unit": "kg"
       }
     ]
+  },
+  {
+    "id": "ebced",
+    "name": "Ebced value",
+    "category": "Everyday",
+    "description": "Ebced (abjad) value of Arabic or Turkish text, with the value of each letter.",
+    "inputs": [
+      {
+        "name": "text",
+        "label": "Text",
+        "kind": "text",
+        "default": "الله"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "total",
+        "label": "Ebced value",
+        "expression": "text",
+        "format": "number",
+        "unit": ""
+      }
+    ]
   }
 ]

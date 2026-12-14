@@ -1,5 +1,6 @@
 pub mod cli;
 pub mod dates;
+pub mod ebced;
 pub mod engine;
 pub mod formulas;
 pub mod history;

@@ -21,6 +21,8 @@ pub enum Kind {
     #[default]
     Number,
     Date,
+    /// Free text whose numeric value is its ebced total (see `ebced`).
+    Text,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -237,6 +239,8 @@ pub fn looks_grouped(text: &str) -> bool {
 pub struct Run {
     pub inputs: Vec<Result<Value, String>>,
     pub outputs: Vec<Result<Value, String>>,
+    /// One `letter = value` line per valued letter of each text input.
+    pub detail: Vec<String>,
 }
 
 /// Evaluate inputs in order, then each result with the inputs and earlier
@@ -245,6 +249,7 @@ pub struct Run {
 pub fn run(formula: &Formula, values: &[String], context: Context) -> Run {
     let mut variables = Variables::new();
     let mut failed: Vec<String> = Vec::new();
+    let mut detail: Vec<String> = Vec::new();
     let mut inputs = Vec::with_capacity(formula.inputs.len());
     for (index, field) in formula.inputs.iter().enumerate() {
         let text = values.get(index).map(String::as_str).unwrap_or("").trim();
@@ -254,6 +259,22 @@ pub fn run(formula: &Formula, values: &[String], context: Context) -> Run {
             && text.chars().filter(|c| "-./".contains(*c)).count() == 2;
         let value = if text.is_empty() {
             Err("Enter a value".to_owned())
+        } else if field.kind == Kind::Text {
+            // A text input's value is its ebced total, so results can use it
+            // like any other input; the per-letter breakdown rides along.
+            if text.chars().count() > 500 {
+                Err("Text is too long".to_owned())
+            } else {
+                let parts = crate::ebced::breakdown(text);
+                if parts.is_empty() {
+                    Err("No letters with an ebced value".to_owned())
+                } else {
+                    detail.extend(parts.iter().map(|(c, v)| format!("{c} = {v}")));
+                    Ok(Value::exact(Decimal::from(
+                        parts.iter().map(|&(_, v)| u64::from(v)).sum::<u64>(),
+                    )))
+                }
+            }
         } else if field.kind == Kind::Date && date_shaped {
             dates::parse(text)
                 .map(|serial| Value::exact(Decimal::from(serial)))
@@ -297,7 +318,11 @@ pub fn run(formula: &Formula, values: &[String], context: Context) -> Run {
         }
         outputs.push(value);
     }
-    Run { inputs, outputs }
+    Run {
+        inputs,
+        outputs,
+        detail,
+    }
 }
 
 fn date_serial(value: Value) -> Result<i64, String> {
@@ -552,6 +577,36 @@ mod tests {
         assert_eq!(
             shown(builtin("change"), &["80", "100"], Language::Turkish),
             ["20", "%25"]
+        );
+    }
+
+    #[test]
+    fn ebced_template_totals_and_breaks_down_letters() {
+        // The classical Arabic spelling totals 66; Latin letters count as
+        // written, so "Allah" (with its second 'a') totals 67.
+        assert_eq!(
+            shown(builtin("ebced"), &["الله"], Language::English),
+            ["66"]
+        );
+        assert_eq!(
+            shown(builtin("ebced"), &["Allah"], Language::English),
+            ["67"]
+        );
+        assert_eq!(
+            shown(builtin("ebced"), &["محمد"], Language::English),
+            ["92"]
+        );
+        let good = run(builtin("ebced"), &["الله".to_string()], context());
+        assert_eq!(good.detail, ["ا = 1", "ل = 30", "ل = 30", "ه = 5"]);
+        // Text without any valued letter fails where it is entered.
+        let bad = run(builtin("ebced"), &["123".to_string()], context());
+        assert_eq!(
+            bad.inputs[0],
+            Err("No letters with an ebced value".to_owned())
+        );
+        assert_eq!(
+            bad.outputs[0],
+            Err("Depends on a value that could not be calculated".to_owned())
         );
     }
 

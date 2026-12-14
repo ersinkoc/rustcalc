@@ -38,7 +38,7 @@ sidebar).
 | **Programmer** | 8–64-bit integers in HEX/DEC/OCT/BIN, signed or unsigned, with a clickable bit map |
 | **Plot a graph** | Up to three functions of `x`, with pan, zoom, roots and intersections |
 | **Math notes** | Saved plain-text pages with live calculations, unit and currency conversions |
-| **Formulas** | 21 ready-made calculations (finance, dates, everyday, health) and your own formulas |
+| **Formulas** | 22 ready-made calculations (finance, dates, everyday, health, ebced) and your own formulas |
 
 Press **F1** for examples and keyboard shortcuts. **Settings** (Ctrl+,) sets
 the language, appearance, text size, and number format.

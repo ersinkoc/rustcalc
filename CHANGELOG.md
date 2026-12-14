@@ -3,6 +3,14 @@
 Versions follow semantic versioning. During 0.x, product and library interfaces
 may evolve before the first stable contract.
 
+## Unreleased
+
+### Added
+
+- **Ebced value** template in Formulas: the ebced total of Arabic or Turkish
+  text with a per-letter breakdown. Formula inputs gained a third kind,
+  **text**, whose value is the text's ebced total.
+
 ## 0.10.0 — Math notes
 
 ### Added

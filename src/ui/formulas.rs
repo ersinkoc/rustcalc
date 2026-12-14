@@ -352,7 +352,20 @@ impl Calc {
                                 .child(p.label(self.tr(&output.label)))
                                 .child(result)
                         },
-                    ));
+                    ))
+                    .when(!run.detail.is_empty(), |c| {
+                        c.child(
+                            column()
+                                .gap_1()
+                                .border_t_1()
+                                .border_color(p.line)
+                                .pt_3()
+                                .child(p.label(self.tr("Letter breakdown")))
+                                .child(row().gap_2().flex_wrap().children(
+                                    run.detail.iter().map(|line| div().child(line.clone())),
+                                )),
+                        )
+                    });
                 c.child(detail)
             })
             .into_any_element()
@@ -441,20 +454,20 @@ impl Calc {
                             .child(field("Default", &input.value))
                             .child(self.button(
                                 ("kind", i),
-                                self.tr(if input.kind == Kind::Date {
-                                    "Date"
-                                } else {
-                                    "Number"
+                                self.tr(match input.kind {
+                                    Kind::Date => "Date",
+                                    Kind::Text => "Text",
+                                    Kind::Number => "Number",
                                 }),
                                 false,
                                 cx,
                                 move |app, _, _| {
                                     if let Some(draft) = &mut app.draft_form {
                                         let kind = &mut draft.inputs[i].kind;
-                                        *kind = if *kind == Kind::Date {
-                                            Kind::Number
-                                        } else {
-                                            Kind::Date
+                                        *kind = match *kind {
+                                            Kind::Number => Kind::Date,
+                                            Kind::Date => Kind::Text,
+                                            Kind::Text => Kind::Number,
                                         };
                                     }
                                 },
