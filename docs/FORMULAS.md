@@ -23,8 +23,11 @@ result to copy it. Money, percent and number results copy as plain numbers.
 A **text** input (the editor's third kind) takes free text and its value is the
 text's ebced total, so results can use it like any number; the **Ebced value**
 template also lists each letter's value. Arabic letters use the classical
-table; Latin letters fold to their Ottoman counterparts (ş = 300, ğ = 1000,
-ç = 3, p = 2, j = 7). Letters without a value are skipped.
+table (hemze counts like elif, 1). Latin text is transliterated to its Arabic
+spelling first — *Muhammed* totals as محمد (92), *Allah* as الله (66) — with
+ş = 300, ğ = 1000, ç = 3, p = 2, j = 7. Medial short vowels are unwritten, as
+in Arabic script, so spellings that keep a medial elif need Arabic input for
+an exact total. Letters without a value are skipped.
 
 ## Creating a formula
 

@@ -582,18 +582,22 @@ mod tests {
 
     #[test]
     fn ebced_template_totals_and_breaks_down_letters() {
-        // The classical Arabic spelling totals 66; Latin letters count as
-        // written, so "Allah" (with its second 'a') totals 67.
+        // Latin text totals by its Arabic spelling: Allah is الله, and
+        // Muhammed is محمد, whatever alphabet they are typed in.
         assert_eq!(
             shown(builtin("ebced"), &["الله"], Language::English),
             ["66"]
         );
         assert_eq!(
             shown(builtin("ebced"), &["Allah"], Language::English),
-            ["67"]
+            ["66"]
         );
         assert_eq!(
             shown(builtin("ebced"), &["محمد"], Language::English),
+            ["92"]
+        );
+        assert_eq!(
+            shown(builtin("ebced"), &["Muhammed"], Language::English),
             ["92"]
         );
         let good = run(builtin("ebced"), &["الله".to_string()], context());
